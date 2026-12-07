@@ -29,6 +29,9 @@ lives in the workspace's `../knowledge-base/`; screen designs in `../design/`.
   `_headers` holds its cache rules. `teilnahmebedingungen.html` is a draft for the two managing
   directors: keep it `noindex`, out of `sitemap.xml` and unlinked until they say otherwise.
 - Every page must keep working when opened from `serve.ps1` (relative paths, no build step).
+  The one exception to "relative paths" is `404.html`: Netlify serves that same file at any depth
+  (`/a/b/c`), so its references are root-absolute (`/web/...`, `/bilder/...`, `/`) and it opens at
+  `/404.html` from `serve.ps1`. Keep them root-absolute.
 - Links into the app always use `https://app.loopstudio.app/...`.
 - Copy is German first. Do not change legal pages without an explicit instruction. The legal
   pages address the reader as "Sie" (Christian, 2026-09-30); every other page keeps "du".
