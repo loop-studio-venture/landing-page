@@ -9,6 +9,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -140,11 +141,20 @@ test('web/nicht-gefunden.css is light only and takes its values from the landing
   assert.doesNotMatch(code, /animation|@keyframes|transition/, 'no animation');
 });
 
+// SHA-256 of design-system/loopstudio/mascot/loopi/lupe.png, the approved Loopi still (spec criterion 21),
+// computed from that file itself and recorded here; a recoloured or swapped image changes it.
+const LOOPI_LUPE_SHA256 = 'e327994678d546ef545df332266765530d28f8dff4209efe44b6c2f1e47e94b5';
+
 test('the mascot is the unchanged Loopi still of the repo, with a German alt and a recorded source', () => {
   const img = HTML.match(/<img\b[^>]*src="\/bilder\/loopi\/lupe\.png"[^>]*>/);
   assert.ok(img, 'Loopi image missing');
   assert.match(img[0], /alt="[^"]*Loopi[^"]*Lupe[^"]*"/);
   assert.ok(existsSync(join(ROOT, 'bilder/loopi/lupe.png')));
+  assert.equal(
+    createHash('sha256').update(readFileSync(join(ROOT, 'bilder/loopi/lupe.png'))).digest('hex'),
+    LOOPI_LUPE_SHA256,
+    'bilder/loopi/lupe.png is not the approved still of the design system',
+  );
   assert.match(read('BILDHERKUNFT.md'), /`bilder\/loopi\/lupe\.png`/);
   assert.doesNotMatch(HTML, /bilder\/lupi\//, 'Loopi and Lupi never share a screen');
 });

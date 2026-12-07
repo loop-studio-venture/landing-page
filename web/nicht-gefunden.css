@@ -42,6 +42,7 @@
   background:var(--blau-zart);
   border:1px solid var(--blau-zart);
   color:var(--text);
+  /* Variante B; Wert nicht im Designsystem, Entscheidung offen: 267-S1-Q7. */
   font-size:1rem;
   line-height:1.5;
   max-width:var(--spalte);
@@ -73,7 +74,8 @@
   .nf__kreis img{width:150px}
   .nf__text{gap:18px}
   .nf__logo{height:36px;margin-bottom:0}
-  /* Variante B, Telefon: 3.6rem; .h2 wuerde hier 2.9rem liefern. */
+  /* Variante B, Telefon: 3.6rem und .94rem; .h2 wuerde hier 2.9rem liefern.
+     Beide Werte stehen nicht im Designsystem, Entscheidung offen: 267-S1-Q7. */
   .nf__titel{font-size:3.6rem}
   .nf__hinweis{font-size:.94rem}
   .nf__text .btn{align-self:stretch}
