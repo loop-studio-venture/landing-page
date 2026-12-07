@@ -9,7 +9,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -228,4 +228,59 @@ test('counter-check: without the try/catch a malformed escape would throw', () =
   const noCatch = SCRIPT.replace(/try \{\s*return decodeURIComponent\(segment\);\s*\} catch \(fehler\) \{[\s\S]*?\n    \}/, 'return decodeURIComponent(segment);');
   assert.notEqual(noCatch, SCRIPT, 'mutation did not apply');
   assert.throws(() => runScript({ pathname: '/%E0%A4%A', source: noCatch }));
+});
+
+// ---------- served at any depth (criteria 11 and 12) ----------
+
+// A throwaway static server on a free port: files by path, unknown paths answered with 404.html and
+// status 404 (what Netlify does). Nothing is added to the repo; the server ends with the test.
+async function withServer(run) {
+  const { createServer } = await import('node:http');
+  const server = createServer((req, res) => {
+    const file = join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+    const known = file.startsWith(ROOT) && existsSync(file) && statSync(file).isFile();
+    res.writeHead(known ? 200 : 404, { 'content-type': known ? 'application/octet-stream' : 'text/html; charset=utf-8' });
+    res.end(readFileSync(known ? file : join(ROOT, '404.html')));
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  try {
+    return await run(`http://127.0.0.1:${server.address().port}`);
+  } finally {
+    await new Promise((resolve) => server.close(resolve));
+  }
+}
+
+// Everything the page requests: the files it names plus the fonts its own stylesheets name (url()).
+function requestedFiles() {
+  const direct = [...attrValues(HTML, 'link', 'href'), ...attrValues(HTML, 'script', 'src'), ...attrValues(HTML, 'img', 'src')].filter(
+    (ref) => ref.startsWith('/') && ref !== '/',
+  );
+  const fonts = [];
+  for (const sheet of direct.filter((ref) => ref.endsWith('.css'))) {
+    const dir = sheet.slice(0, sheet.lastIndexOf('/') + 1);
+    for (const m of read(sheet.slice(1)).matchAll(/url\(["']?([^"')]+\.(?:woff2?|ttf))["']?\)/g)) fonts.push(dir + m[1]);
+  }
+  return [...new Set([...direct, ...fonts])];
+}
+
+for (const path of ['/does-not-exist', '/a/b/c', '/a/b/c/d/e/f/g/h/i/j', '/a//b']) {
+  test(`an unknown path ${path} answers 404 with the page and every file it requests answers 200`, async () => {
+    await withServer(async (base) => {
+      const page = await fetch(base + path);
+      assert.equal(page.status, 404);
+      assert.match(await page.text(), /<h1 class="h2 nf__titel">Seite nicht gefunden<\/h1>/);
+      const files = requestedFiles();
+      assert.ok(files.includes('/web/nicht-gefunden.css') && files.includes('/web/fonts/Thunder-BoldLC.woff2'));
+      for (const file of files) {
+        assert.equal((await fetch(base + file)).status, 200, `${file} requested from ${path}`);
+      }
+    });
+  });
+}
+
+test('/404.html itself answers 200 with its stylesheets, script, fonts and images (criterion 12, any static server)', async () => {
+  await withServer(async (base) => {
+    assert.equal((await fetch(base + '/404.html')).status, 200);
+    for (const file of requestedFiles()) assert.equal((await fetch(base + file)).status, 200, file);
+  });
 });
