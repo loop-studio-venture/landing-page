@@ -1,0 +1,87 @@
+/* ============================================================
+   404.html - Seite nicht gefunden (Variante B, Design-Runde LS-267).
+   Quelle: design/handoff/404/variant-b.html (Landing-Look: Creme, Thunder,
+   Loopi mit Lupe neben dem Text). Nur hell, nur deutsch.
+
+   Geladen nach web/stil.css (Tokens, Schriften, .eyebrow, .btn) und vor
+   web/zugang.css (Fokusring). Jede Farbe und jede Schrift kommt aus einem
+   Token von stil.css; es gibt hier keinen neuen Wert und keine Design-A-
+   Farbe. Der Knopf ist .btn.btn--blau aus stil.css: weisse Schrift auf
+   --blau #273EA2 (9,10:1, siehe stil.css).
+
+   Alle Dateipfade in 404.html sind root-absolut, weil Netlify dieselbe
+   Datei unter jeder Tiefe ausliefert (/a/b/c).
+   ============================================================ */
+
+.nf-seite{background:var(--creme);color:var(--text)}
+
+.nf{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,min(520px,38vw));
+  align-items:center;
+  column-gap:72px;
+  padding:48px clamp(24px,11.1vw,160px);
+}
+
+.nf__text{display:flex;flex-direction:column;align-items:flex-start;gap:24px}
+.nf__logo{height:44px;width:auto;margin-bottom:24px}
+
+/* .eyebrow aus stil.css bringt einen Abstand nach unten mit; hier regelt gap. */
+.nf .eyebrow{margin-bottom:0}
+
+.nf__titel{
+  font-family:var(--display);
+  font-weight:700;
+  font-size:5.4rem;
+  line-height:.9;
+  letter-spacing:-.015em;
+  color:var(--navy);
+  text-wrap:balance;
+}
+
+.nf__satz{font-size:1.28rem;line-height:1.58;color:var(--text);max-width:var(--spalte)}
+
+/* Hinweis auf die App: in 404.html "hidden", web/nicht-gefunden.js zeigt ihn. */
+.nf__hinweis{
+  padding:16px 20px;
+  border-radius:var(--r);
+  background:var(--blau-zart);
+  border:1px solid var(--blau-zart);
+  color:var(--text);
+  font-size:1rem;
+  line-height:1.5;
+  max-width:var(--spalte);
+}
+.nf__hinweis[hidden]{display:none}
+.nf__hinweis a{font-weight:700;color:var(--blau-tief);text-decoration:underline;text-underline-offset:3px}
+
+.nf__kreis{
+  width:100%;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:var(--tuerkis-zart);
+  display:grid;
+  place-items:center;
+}
+.nf__kreis img{width:73%;height:auto}
+
+/* Telefon: Loopi oben, Text linksbuendig, Knopf ueber die ganze Breite. */
+@media (max-width:960px){
+  .nf{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:18px;
+    padding:48px 24px 40px;
+  }
+  .nf__kreis{order:-1;width:200px;align-self:center;margin-bottom:6px}
+  .nf__kreis img{width:150px}
+  .nf__text{gap:18px}
+  .nf__logo{height:36px;margin-bottom:0}
+  .nf__titel{font-size:3.6rem}
+  .nf__satz{font-size:1.08rem}
+  .nf__hinweis{font-size:.94rem}
+  .nf__text .btn{align-self:stretch}
+}
