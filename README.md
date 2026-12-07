@@ -25,10 +25,12 @@ claude-connector.html documentation of the Loop Studio connector for Claude (set
                       skeleton and recht.css, but not a legal page
 agb.html              general terms and conditions (AGB) for the app subscription, German,
                       current design; a draft until a lawyer has read it, and the page says so
+teilnahmebedingungen.html  DRAFT terms of the Loopi Run promotion, German "Sie", noindex, not in the
+                      sitemap, linked from nowhere until the two managing directors have read it
 privacy-policy.html   redirect to datenschutz.html (the old canonical address)
-_redirects            Netlify rule: /privacy-policy.html -> /datenschutz.html (301)
-_headers              Netlify header rules: the Content-Type of the association file below (the
-                      /spiel/ rules in it take effect once the Loopi Run game is published)
+_redirects            Netlify rules: /privacy-policy.html -> /datenschutz.html (301), /spiel -> /spiel/ (301)
+_headers              Netlify header rules: /spiel/ (no-cache page, immutable ?v= files) and the
+                      Content-Type of the association file below
 .well-known/apple-app-site-association
                       Apple association file (webcredentials only) that lets iOS offer the passkeys of
                       the iPhone app (relying party loopstudio.app); extensionless on purpose, served
@@ -38,7 +40,8 @@ site.webmanifest      web app manifest (name, icons, theme colour)
 favicon.ico           icon fetched by convention at /favicon.ico (generated)
 icon-192.png          manifest icons (generated from bilder/logo/favicon-512.png)
 icon-512.png
-web/                  the current design: hand-written CSS/JS (stil, lego, fassung*, zugang),
+web/                  the current design: hand-written CSS/JS (stil, lego, fassung*, zugang,
+                      nicht-gefunden for the 404 page),
                       recht.css only on the four legal pages and claude-connector.html, fonts/ self-hosted
 bilder/               images of the current design; og-lupi.png is the share preview
                       image (1200x630, generated)
@@ -51,8 +54,14 @@ werkzeuge/            tools: meta-check.mjs (share-tag check), og-bild/ (generat
                       preview image and icons), scrollshots.mjs, deploy.sh, test/ (aasa test)
 ```
 
-`404.html` is still the retired Webflow export; only `index.html`, the three legal pages
-(`impressum.html`, `datenschutz.html`, `agb.html`) and `claude-connector.html` are on the current design.
+`index.html`, `404.html`, the three legal pages (`impressum.html`, `datenschutz.html`, `agb.html`) and
+`claude-connector.html` are on the current design.
+
+`404.html` is the one page whose file references start with `/` (`/web/stil.css`): Netlify answers every
+unknown path (such as `/a/b/c`) with this same file, so relative paths would break. Open it locally at
+`http://localhost:8843/404.html` through `serve.ps1`; double-clicking the file (`file://`) shows it
+without styles. The hint for `/admin`, `/login` and `/app` is decided in the browser by
+`web/nicht-gefunden.js`; `serve.ps1` itself answers an unknown path with plain text, not with this page.
 
 ## Preview locally
 
@@ -64,6 +73,26 @@ werkzeuge/            tools: meta-check.mjs (share-tag check), og-bild/ (generat
 No build step, no `npm install` for the site itself. Open the URL in a browser; edit files and
 reload. Only regenerating the derived images (`bilder/og-lupi.png`, `icon-*.png`, `favicon.ico`)
 needs `npm --prefix werkzeuge/og-bild install`, then `node werkzeuge/og-bild/erzeugen.mjs`.
+
+## The Loopi Run game (`spiel/`)
+
+`spiel/` is the browser game from the private repo `loop-studio-venture/loopi-run`, committed here
+because Netlify builds nothing. It is copied by a script from **one pinned commit**
+(`werkzeuge/spiel-pin.txt`, a full 40-character hash on the `dev` history of `loopi-run`); the
+home page only has a teaser section with a link to `/spiel/`.
+
+```
+node werkzeuge/sync-spiel.mjs            # fetch the pinned commit (your own git credentials) and replace spiel/
+node werkzeuge/sync-spiel.mjs --check    # offline: spiel/ is consistent with the pin
+node --test werkzeuge/test/*.test.mjs    # the script's own tests (no network)
+```
+
+To move the game: put the new commit hash into `werkzeuge/spiel-pin.txt`, run the sync, commit
+the pin and `spiel/` together. Exactly `index.html`, `game.js` and `assets/` are copied, byte for
+byte; the only change is a `?v=<first 10 characters of the pin>` on the references in `index.html`.
+A bad pin (abbreviation, branch, tag, unknown hash) or a pinned commit with symlinks, submodules,
+`.md` files or `.DS_Store` makes the script refuse and leave `spiel/` as it was. `/spiel/` is never
+linked with a query string: any URL parameter on a real domain makes a run a test run without a code.
 
 ## Deploy
 

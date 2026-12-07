@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="web/fassung7.css">
 <link rel="stylesheet" href="web/fassung8.css">
 <link rel="stylesheet" href="web/fassung9.css">
+<link rel="stylesheet" href="web/sprachnotizen.css">
 <link rel="stylesheet" href="web/fassung10.css">
 <!-- Calendly wird erst beim Klick geladen (web/bewegung.js). Das Stylesheet
      haengt sich dann vor fassung11.css ein, damit die Overrides dort greifen. -->
@@ -120,7 +121,7 @@
       <aside class="tool__seite">
         <img src="bilder/logo/loop-studio-dunkel.png" alt="" width="120" height="73">
         <div class="tool__nav tool__nav--an" data-s="inspiration"><i>💡</i>Inspiration</div>
-        <div class="tool__nav"><i>🎙️</i>Sprachnotizen</div>
+        <div class="tool__nav" data-s="sprachnotizen"><i>🎙️</i>Sprachnotizen</div>
         <div class="tool__nav" data-s="produktion"><i>🎬</i>Produktion</div>
         <div class="tool__nav" data-s="planung"><i>📅</i>Planung</div>
         <div class="tool__seite-unten">
@@ -164,6 +165,17 @@
                 <div class="tool__shot"><i></i>[Medium – vor dem Setup, direkter Blick]</div>
               </div>
             </div>
+          </div>
+        </div>
+        <!-- Screen: Sprachnotizen -->
+        <div class="tool__screen" data-s="sprachnotizen">
+          <div class="tool__kopf"><p class="tool__titel">Sprachnotizen</p><button type="button" class="tool__btn tool__btn--rec" tabindex="-1">● Aufnehmen</button></div>
+          <div class="tool__spalten"><span>Name</span><span>Länge</span><span>Gespeichert</span></div>
+          <div class="tool__liste tool__liste--notiz">
+            <div class="tool__zeile tool__notiz"><span class="tool__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><b>Kunden zeigen, was schiefging</b><span class="tool__meta">„Letzte Woche rief ein Kunde an, weil sein Dach nach dem Sturm …“</span><span class="tool__tag">Transkribiert</span></div><span>0:48</span><span>heute</span></div>
+            <div class="tool__zeile tool__notiz"><span class="tool__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><b>Was kostet ein Dachfenster?</b><span class="tool__meta">„Die Frage höre ich jede Woche, das wird ein ganzes Reel …“</span></div><span>1:12</span><span>16.11.</span></div>
+            <div class="tool__zeile tool__notiz"><span class="tool__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><b>Morgens in der Werkstatt</b><span class="tool__meta">„Um sieben fangen wir an, erst Kaffee, dann der Tagesplan …“</span><span class="tool__tag">In Produktion</span></div><span>0:31</span><span>14.11.</span></div>
+            <div class="tool__zeile tool__notiz"><span class="tool__wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><div><b>Preis ehrlich erklären</b><span class="tool__meta">„Viele Kunden denken, wir sind teurer, als wir sind …“</span></div><span>0:56</span><span>12.11.</span></div>
           </div>
         </div>
         <!-- Screen 3: Planung -->
@@ -447,7 +459,7 @@
       </article>
       <article class="paket2 paket2--top rv">
         <span class="paket2__fahne">Empfehlung</span>
-        <div class="paket2__bild"><img src="bilder/szene-editing.png" alt="Das Monster schneidet am Laptop" loading="lazy"></div>
+        <div class="paket2__bild"><img src="bilder/lupi/lupi-daumen-hoch.webp" alt="Lupi zeigt den Daumen nach oben" loading="lazy"></div>
         <p class="paket2__claim">Du drehst · wir schneiden</p>
         <h3 class="paket2__name">Editing</h3>
         <p class="paket2__preis"><b>1.690 €</b><span>im Monat</span></p>
@@ -455,7 +467,7 @@
         <a href="#gespraech" class="btn btn--tuerkis btn--voll">Gespräch buchen</a>
       </article>
       <article class="paket2 rv">
-        <div class="paket2__bild"><img src="bilder/szene-produktion.png" alt="Das Monster hinter der Kinokamera mit Licht und Klappe" loading="lazy"></div>
+        <div class="paket2__bild"><img src="bilder/lupi/lupi-zeigt.webp" alt="Lupi zeigt zur Seite wie ein Regisseur" loading="lazy"></div>
         <p class="paket2__claim">Wir drehen · wir schneiden</p>
         <h3 class="paket2__name">Produktion</h3>
         <p class="paket2__preis"><b>3.900 €</b><span>im Monat</span></p>
@@ -538,6 +550,19 @@
       <div class="f-item"><button class="f-q" aria-expanded="false">Warum gibt es keine Reichweiten- oder Leadgarantie?<span class="f-plus" aria-hidden="true"></span></button><div class="f-a"><div class="f-a__in"><p>Weil bei organischem Content niemand sauber messen kann, was woher kommt. Wer garantiert, rechnet sch&ouml;n oder sichert sich &uuml;ber den Preis ab. Wir messen jeden Monat, was funktioniert hat, und werten nach drei Monaten ehrlich aus.</p></div></div></div>
       <div class="f-item"><button class="f-q" aria-expanded="false">Warum mindestens drei Monate?<span class="f-plus" aria-hidden="true"></span></button><div class="f-a"><div class="f-a__in"><p>Nach vier Wochen sagen die Zahlen nichts, nach zw&ouml;lf schon. Drei Monate reichen, um den Rhythmus zu bauen und einmal ehrlich auszuwerten. Das Paket darf w&auml;hrend der Laufzeit wechseln.</p></div></div></div>
     </div>
+  </div>
+</section>
+
+<!-- ==================== LOOPI RUN (Teaser) ==================== -->
+<section class="sec sec--creme" id="spiel">
+  <div class="wrap story">
+    <div class="story__txt">
+      <p class="eyebrow eyebrow--blau">Zwischendurch</p>
+      <h2 class="h2">Loopi Run: ein kleines Spiel.</h2>
+      <p class="gross mt-s">Lauf mit Loopi durchs Social-Media-Chaos und schau, wie weit du kommst. Läuft im Browser, dauert ein paar Minuten, kostet nichts.</p>
+      <p class="mt-m"><a class="btn btn--tuerkis btn--gross" href="spiel/">Loopi Run spielen</a></p>
+    </div>
+    <img src="bilder/lupi/lupi.webp" alt="Loopi, die Spielfigur von Loopi Run" width="220" height="214" loading="lazy">
   </div>
 </section>
 
