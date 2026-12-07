@@ -30,17 +30,10 @@
 /* .eyebrow aus stil.css bringt einen Abstand nach unten mit; hier regelt gap. */
 .nf .eyebrow{margin-bottom:0}
 
-.nf__titel{
-  font-family:var(--display);
-  font-weight:700;
-  font-size:5.4rem;
-  line-height:.9;
-  letter-spacing:-.015em;
-  color:var(--navy);
-  text-wrap:balance;
-}
-
-.nf__satz{font-size:1.28rem;line-height:1.58;color:var(--text);max-width:var(--spalte)}
+/* Die Ueberschrift ist .h2 aus stil.css (Thunder, --navy, bis 5.4rem: bei 1440 px die
+   Groesse der Variante B); der Satz darunter ist .gross aus stil.css (1.08rem bis 1.28rem,
+   Variante B: 1.28rem bei 1440 px, 1.08rem bei 390 px). Hier steht nur, was fehlt. */
+.nf__satz{max-width:var(--spalte)}
 
 /* Hinweis auf die App: in 404.html "hidden", web/nicht-gefunden.js zeigt ihn. */
 .nf__hinweis{
@@ -80,8 +73,8 @@
   .nf__kreis img{width:150px}
   .nf__text{gap:18px}
   .nf__logo{height:36px;margin-bottom:0}
+  /* Variante B, Telefon: 3.6rem; .h2 wuerde hier 2.9rem liefern. */
   .nf__titel{font-size:3.6rem}
-  .nf__satz{font-size:1.08rem}
   .nf__hinweis{font-size:.94rem}
   .nf__text .btn{align-self:stretch}
 }

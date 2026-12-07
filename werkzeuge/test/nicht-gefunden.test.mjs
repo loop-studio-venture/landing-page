@@ -57,7 +57,7 @@ function pageProblems(html) {
   const h1s = [...html.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/g)].map((m) => m[1]);
   if (h1s.length !== 1) problems.push(`${h1s.length} h1`);
   else if (!/nicht gefunden/i.test(h1s[0])) problems.push('h1 does not say the page was not found');
-  const satz = html.match(/<h1\b[\s\S]*?<\/h1>\s*<p class="nf__satz">([^<]*)<\/p>/);
+  const satz = html.match(/<h1\b[\s\S]*?<\/h1>\s*<p class="gross nf__satz">([^<]*)<\/p>/);
   if (!satz) problems.push('no sentence below the h1');
   else if (!/nicht/.test(satz[1])) problems.push('sentence does not say the address was not found');
 
