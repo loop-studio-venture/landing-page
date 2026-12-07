@@ -37,12 +37,14 @@ _headers              Netlify header rules: /spiel/ (no-cache page, immutable ?v
                       as application/json by the exact-path rule in _headers
 spiel/                the Loopi Run browser game at loopstudio.app/spiel/; produced ONLY by
                       werkzeuge/sync-spiel.mjs from the pinned commit, never edited by hand
-404.html              not-found page (Netlify serves it for unknown paths)
+404.html              not-found page in the current design (Netlify serves it for unknown paths
+                      at any depth, so its file references are root-absolute)
 site.webmanifest      web app manifest (name, icons, theme colour)
 favicon.ico           icon fetched by convention at /favicon.ico (generated)
 icon-192.png          manifest icons (generated from bilder/logo/favicon-512.png)
 icon-512.png
-web/                  the current design: hand-written CSS/JS (stil, lego, fassung*, zugang),
+web/                  the current design: hand-written CSS/JS (stil, lego, fassung*, zugang,
+                      nicht-gefunden for the 404 page),
                       recht.css only on the four legal pages and claude-connector.html, fonts/ self-hosted
 bilder/               images of the current design; og-lupi.png is the share preview
                       image (1200x630, generated)
@@ -53,12 +55,18 @@ images/               exported assets; file names carry Webflow ids
 serve.ps1             local preview server (PowerShell, no dependencies)
 werkzeuge/            tools: meta-check.mjs (share-tag check), og-bild/ (generator of the
                       preview image and icons), scrollshots.mjs, deploy.sh,
-                      sync-spiel.mjs + spiel-pin.txt (the game sync and its pin), test/ (sync-spiel and
-                      aasa tests)
+                      sync-spiel.mjs + spiel-pin.txt (the game sync and its pin), test/ (sync-spiel,
+                      aasa and 404 page tests)
 ```
 
-`404.html` is still the retired Webflow export; only `index.html`, the three legal pages
-(`impressum.html`, `datenschutz.html`, `agb.html`) and `claude-connector.html` are on the current design.
+`index.html`, `404.html`, the three legal pages (`impressum.html`, `datenschutz.html`, `agb.html`) and
+`claude-connector.html` are on the current design.
+
+`404.html` is the one page whose file references start with `/` (`/web/stil.css`): Netlify answers every
+unknown path (such as `/a/b/c`) with this same file, so relative paths would break. Open it locally at
+`http://localhost:8843/404.html` through `serve.ps1`; double-clicking the file (`file://`) shows it
+without styles. The hint for `/admin`, `/login` and `/app` is decided in the browser by
+`web/nicht-gefunden.js`; `serve.ps1` itself answers an unknown path with plain text, not with this page.
 
 ## Preview locally
 
